@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode (Default to Light, we'll toggle dark class on html) */
+    --background: #F8F5EF;
+    --surface: #FFFFFF;
+    --surface-secondary: #F3F0EB;
+    --border: #E4DED3;
+    --text-primary: #1D232A;
+    --text-secondary: #59616C;
+    --text-muted: #8C939E;
+    --accent: #5B7CFA;
+    --success: #2FBF71;
+    --warning: #F5B942;
+    --error: #D95D5D;
+    --reflection: #7868E6;
+  }
+
+  .dark {
+    /* Dark Mode */
+    --background: #0D0F12;
+    --surface: #171A1F;
+    --surface-secondary: #20242B;
+    --border: #2D333C;
+    --text-primary: #F5F3EF;
+    --text-secondary: #A5ADB8;
+    --text-muted: #7A818B;
+    --accent: #5B7CFA;
+    --success: #2FBF71;
+    --warning: #F5B942;
+    --error: #D95D5D;
+    --reflection: #7868E6;
+  }
+
+  body {
+    @apply bg-background text-primary font-sans antialiased transition-colors duration-400 ease-out;
+  }
+}
+
+/* Custom scrollbar to maintain clean look */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted;
+}
